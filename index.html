@@ -514,7 +514,6 @@ th,td{line-height:1.35}
     display:block!important;width:100%!important;max-width:none!important;
     margin:0!important;padding:0!important;border:0!important;overflow:visible!important;
     box-shadow:none!important;
-    /* Final page-fit is controlled by the authoritative print override below. */
   }
   #attendancePanel .print-letterhead{margin:0 0 1mm!important}
   #attendancePanel .print-area,#attendancePanel .print-gov{
@@ -802,11 +801,89 @@ th,td{line-height:1.35}
   }
 }
 
+/* SCREEN-ONLY UI/UX REDESIGN & LIGHT/DARK THEME */
+@media screen{
+ :root,html[data-theme="light"]{--u-bg:#edf2f8;--u-acc:radial-gradient(circle at 12% 0%,rgba(23,105,170,.12),transparent 44%),radial-gradient(circle at 88% 8%,rgba(14,165,233,.09),transparent 36%);--u-s:#fff;--u-s2:#f5f8fc;--u-b:#d5e0ec;--u-b2:#b8cadb;--u-ink:#0f172a;--u-mut:#475569;--u-p:#155eef;--u-sh:0 10px 28px -10px rgba(15,35,66,.12),0 2px 8px rgba(15,35,66,.05);--u-in:#fff;--u-th:#123b6d;--u-th2:#e6eff8;--u-th2i:#123456;--u-sum:#eef5fc;--u-gr:#dbeafe;--u-gri:#0f294a;--cp:#dcfce7;--cpi:#166534;--cw:#fef3c7;--cwi:#92400e;--ca:#fee2e2;--cai:#991b1b;--co:#e0f2fe;--coi:#075985}
+ html[data-theme="dark"]{--u-bg:#09111e;--u-acc:radial-gradient(circle at 14% 0%,rgba(37,99,235,.18),transparent 46%),radial-gradient(circle at 88% 6%,rgba(14,165,233,.12),transparent 38%);--u-s:#111b2e;--u-s2:#162339;--u-b:#253652;--u-b2:#354b6e;--u-ink:#f1f5f9;--u-mut:#94a3b8;--u-p:#3b82f6;--u-sh:0 14px 32px -10px rgba(0,0,0,.55);--u-in:#0c1524;--u-th:#1a355c;--u-th2:#152845;--u-th2i:#dbeafe;--u-sum:#182c4a;--u-gr:#1c3863;--u-gri:#f8fafc;--cp:#123b26;--cpi:#86efac;--cw:#45300c;--cwi:#fde68a;--ca:#4c191e;--cai:#fca5a5;--co:#123456;--coi:#7dd3fc}
+ html,body{overflow-x:hidden}
+ body{background-color:var(--u-bg)!important;background-image:var(--u-acc)!important;background-attachment:fixed;color:var(--u-ink)!important;transition:background-color .2s,color .2s}
+ .wrap{max-width:1640px!important;margin:16px auto 28px!important;padding:0 14px!important}
+ header.top{background:linear-gradient(125deg,#09203f,#123c73 55%,#1769aa)!important;border:1px solid rgba(255,255,255,.14);border-bottom:0;border-radius:16px 16px 0 0!important;padding:18px 22px!important;text-align:left!important;box-shadow:var(--u-sh);position:relative;overflow:hidden}
+ .header-shell{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+ .header-brand{display:flex;align-items:center;gap:14px;min-width:0}
+ .header-emblem{width:48px;height:48px;flex-shrink:0;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);display:flex;align-items:center;justify-content:center;color:#7dd3fc}
+ .inst-badge{display:inline-block;font-size:11px!important;font-weight:700;color:#bae6fd;background:rgba(14,165,233,.18);border:1px solid rgba(125,211,252,.3);padding:2px 10px;border-radius:999px;margin-bottom:4px}
+ .inst-title{margin:0;font-size:clamp(19px,2.2vw,25px)!important;font-weight:800;line-height:1.25;color:#fff!important}
+ .inst-subtitle{margin:3px 0 0;font-size:14px!important;color:#dbeafe!important}
+ .header-meta-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+ #headerMonth.main-page-title{font-size:14px!important;font-weight:700!important;line-height:1.35!important;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);color:#fff!important;padding:7px 14px;border-radius:999px}
+ .theme-toggle{display:inline-flex;align-items:center;gap:6px;min-height:38px!important;padding:7px 13px!important;border-radius:999px!important;background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.34)!important;color:#fff!important;font-size:13px!important}
+ nav.tabs[role="tablist"]{background:var(--u-s)!important;border:1px solid var(--u-b)!important;border-top:0!important;border-radius:0 0 16px 16px!important;padding:12px!important;gap:10px!important;box-shadow:var(--u-sh)}
+ nav.tabs[role="tablist"] .tab{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px!important;border-radius:11px!important;border:1px solid transparent!important}
+ nav.tabs[role="tablist"] .tab:not(.active){background:var(--u-s2)!important;color:var(--u-ink)!important;border-color:var(--u-b)!important}
+ nav.tabs[role="tablist"] .tab.active{background:linear-gradient(135deg,#124076,#1769aa)!important;color:#fff!important;box-shadow:0 6px 16px rgba(23,105,170,.3)!important}
+ html[data-theme="dark"] nav.tabs[role="tablist"] .tab.active{background:linear-gradient(135deg,#1d4ed8,#0284c7)!important}
+ .panel{background:var(--u-s)!important;border:1px solid var(--u-b)!important;border-radius:16px!important;box-shadow:var(--u-sh)!important;color:var(--u-ink)!important}
+ .section-intro,.quick-workflow,.legend,.note,.cert{background:var(--u-s2)!important;border:1px solid var(--u-b)!important;color:var(--u-ink)!important;border-radius:11px!important}
+ .section-intro{border-left:4px solid var(--u-p)!important}.section-intro b{color:var(--u-p)!important}
+ .controls,.guard-form{background:var(--u-s2);border:1px solid var(--u-b);border-radius:12px;padding:14px;max-width:100%!important}
+ .field{color:var(--u-mut)!important;font-size:13px!important}
+ input,select,textarea{background:var(--u-in)!important;color:var(--u-ink)!important;border:1px solid var(--u-b2)!important;border-radius:9px!important}
+ button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:9px!important}
+ button.alt{background:var(--u-s)!important;color:var(--u-p)!important;border:1px solid var(--u-b2)!important}
+ html[data-theme="dark"] button.alt{background:#182740!important;color:#93c5fd!important;border-color:#2f476d!important}
+ .hint{color:var(--u-mut)!important}.status{color:#16a34a!important}html[data-theme="dark"] .status{color:#4ade80!important}
+ #quickPanel{background:var(--u-s2)!important;border:1px solid var(--u-b)!important;border-top:4px solid var(--u-p)!important;border-radius:14px!important}
+ .quick-step{background:var(--u-s)!important;border:1px solid var(--u-b)!important;border-radius:12px!important}
+ .quick-step h3,#guardPanel h3{color:var(--u-ink)!important}
+ .weekday-grid label{background:var(--u-s2)!important;border:1px solid var(--u-b2)!important;color:var(--u-ink)!important;cursor:pointer}
+ .weekday-grid label:has(input:checked){background:rgba(21,94,239,.15)!important;border-color:var(--u-p)!important;color:var(--u-p)!important}
+ html[data-theme="dark"] .weekday-grid label:has(input:checked){background:rgba(59,130,246,.24)!important;color:#93c5fd!important}
+ .sheet{background:var(--u-s)!important;border:1px solid var(--u-b)!important;border-radius:14px!important;padding:14px!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch;max-width:100%}
+ .sheet table{min-width:1180px!important;width:100%!important;table-layout:fixed!important;border-collapse:separate!important;border-spacing:0!important;border:1px solid var(--u-b)!important;border-radius:10px!important;overflow:visible!important}
+ .sheet th,.sheet td{border:0!important;border-right:1px solid var(--u-b)!important;border-bottom:1px solid var(--u-b)!important;padding:5px 3px!important;font-size:13px!important;color:var(--u-ink)}
+ .sheet thead tr:first-child th,.sheet thead th.sum,.cert h3,.guard-list th{background:var(--u-th)!important;color:#fff!important}
+ .sheet thead tr:nth-child(2) th{background:var(--u-th2)!important;color:var(--u-th2i)!important;font-weight:800!important}
+ .sheet th.sr,.sheet td.sr{width:38px!important;position:sticky;left:0;z-index:3}
+ .sheet th.name,.sheet td.name{width:195px!important;position:sticky;left:38px;z-index:3;padding-left:8px!important;font-weight:700}
+ .sheet thead th.sr,.sheet thead th.name{z-index:5!important}
+ .sheet tbody td.sr,.sheet tbody td.name{background:var(--u-s)!important;box-shadow:2px 0 6px -2px rgba(15,23,42,.15)}
+ .sheet th.guardno,.sheet td.guardno{width:58px!important}.sheet th.desig,.sheet td.desig{width:48px!important}.sheet th.day,.sheet td.day{width:32px!important}
+ .sheet th.sum,.sheet td.sum{width:58px!important;background:var(--u-sum)!important;color:var(--u-ink)!important;font-weight:800!important}
+ .sheet tbody td{background:var(--u-s)}
+ .sheet td.day button{min-height:32px!important;padding:3px 1px!important;font-size:12px!important;font-weight:800!important;border-radius:5px!important;color:var(--u-mut)!important}
+ .sheet td.day.p{background:var(--cp)!important}.sheet td.day.p button{color:var(--cpi)!important}
+ .sheet td.day.off{background:var(--cw)!important}.sheet td.day.off button{color:var(--cwi)!important}
+ .sheet td.day.abs{background:var(--ca)!important}.sheet td.day.abs button{color:var(--cai)!important}
+ .sheet td.day.offp{background:var(--co)!important}.sheet td.day.offp button{color:var(--coi)!important}
+ #attendancePanel tr.month-grand-total td,#attendancePanel .month-grand-total td.grand-label,#attendancePanel .month-grand-total td.grand-total-duty{background:var(--u-gr)!important;color:var(--u-gri)!important;border-color:var(--u-p)!important;padding:8px 10px!important;font-size:14px!important}
+ .cert p,.remark-entry{border-bottom:1px solid var(--u-b)!important;color:var(--u-ink)!important}
+ .guard-list table{min-width:680px;border:1px solid var(--u-b)!important;background:var(--u-s)}
+ .guard-list td{background:var(--u-s)!important;color:var(--u-ink)!important;border-color:var(--u-b)!important;padding:8px 10px!important}
+ #shiftFrame{background:var(--u-s)!important;border:1px solid var(--u-b)!important;border-radius:16px!important;box-shadow:var(--u-sh)}
+ .developer-credit,.signatures .forward-cert{color:var(--u-mut)!important}
+ @media(max-width:820px){.wrap{padding:0 8px!important;margin:8px auto 20px!important}header.top{padding:15px 14px!important}.header-shell{flex-direction:column;align-items:stretch}.header-meta-row{width:100%;justify-content:space-between}.sheet th.name,.sheet td.name{width:155px!important;left:34px}.sheet th.sr,.sheet td.sr{width:34px!important}#shiftPanel iframe{min-height:980px!important;height:1050px!important}}
+}
 </style>
 </head>
 <body><div class="wrap">
-<header class="top"><div id="headerMonth" class="main-page-title">मासिक सुरक्षा रक्षक उपस्थिती आणि पाळी कर्तव्य तक्ता</div></header>
-<nav class="tabs no-print" role="tablist" aria-label="मुख्य विभाग"><button id="tabAttendance" class="tab active" role="tab" aria-selected="true" aria-controls="attendancePanel" onclick="showTab('attendance')">हजेरी</button><button id="tabShift" class="tab" role="tab" aria-selected="false" aria-controls="shiftPanel" onclick="showTab('shift')">पाळी कर्तव्य तक्ता</button><button id="tabGuards" class="tab" role="tab" aria-selected="false" aria-controls="guardPanel" onclick="showTab('guards')">सुरक्षा रक्षकांची माहिती</button></nav>
+<header class="top">
+  <div class="header-shell">
+    <div class="header-brand">
+      <div class="header-emblem" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+      <div class="header-titles">
+        <span class="inst-badge">MSETCL • महापारेषण</span>
+        <h1 class="inst-title">२२० केव्ही वरुड (बेणोडा) उपकेंद्र</h1>
+        <p class="inst-subtitle">सुरक्षा रक्षक उपस्थिती व पाळी कर्तव्य व्यवस्थापन प्रणाली</p>
+      </div>
+    </div>
+    <div class="header-meta-row">
+      <div id="headerMonth" class="main-page-title">मासिक सुरक्षा रक्षक उपस्थिती आणि पाळी कर्तव्य तक्ता</div>
+      <button type="button" id="themeToggleBtn" class="theme-toggle no-print" onclick="toggleUiTheme()" aria-label="थीम बदला"><span id="themeToggleIcon" aria-hidden="true">🌙</span><span id="themeToggleText">गडद मोड</span></button>
+    </div>
+  </div>
+</header>
+<nav class="tabs no-print" role="tablist" aria-label="मुख्य विभाग"><button type="button" id="tabAttendance" class="tab active" role="tab" aria-selected="true" aria-controls="attendancePanel" onclick="showTab('attendance')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg><span>हजेरी</span></button><button type="button" id="tabShift" class="tab" role="tab" aria-selected="false" aria-controls="shiftPanel" onclick="showTab('shift')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg><span>पाळी कर्तव्य तक्ता</span></button><button type="button" id="tabGuards" class="tab" role="tab" aria-selected="false" aria-controls="guardPanel" onclick="showTab('guards')"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span>सुरक्षा रक्षकांची माहिती</span></button></nav>
 
 <section id="attendancePanel" class="panel" role="tabpanel" aria-hidden="false">
 <div class="section-intro"><b>हजेरी कशी भरावी?</b> प्रथम महिना आणि वर्ष निवडा. नंतर खालील तक्त्यात संबंधित तारखेच्या चौकटीवर क्लिक करून हजेरी संकेत निवडा. अनेक रक्षकांची हजेरी एकाच वेळी भरण्यासाठी <b>जलद हजेरी भरणे</b> वापरा. बदल आपोआप जतन होतात.</div>
@@ -814,11 +891,11 @@ th,td{line-height:1.35}
 <label class="field">महिना<select id="month"></select></label>
 <label class="field">वर्ष<input id="year" type="number" min="2000" max="2100" value="2026" style="width:90px"></label>
 <label class="field" style="min-width:300px">उपकेंद्राचे नाव (बदलण्यासाठी येथे भरा)<input id="substationName" type="text" value="२२० केव्ही उपकेंद्र वरुड (बेणोडा)" style="min-width:300px"></label>
-<button type="button" class="alt" id="quickEntryToggle" aria-expanded="false" aria-controls="quickPanel" onclick="toggleQuickPanel()">जलद हजेरी भरणे ▼</button><button onclick="window.print()">प्रिंट / PDF</button><button class="alt" onclick="exportExcel()">Excel डाउनलोड (Print सारखे)</button>
-<button class="alt" onclick="backupData()">Backup घ्या</button>
-<button class="alt" onclick="document.getElementById('restoreBackup').click()">Backup Restore</button>
+<button type="button" class="alt" id="quickEntryToggle" aria-expanded="false" aria-controls="quickPanel" onclick="toggleQuickPanel()">जलद हजेरी भरणे ▼</button><button type="button" onclick="window.print()">प्रिंट / PDF</button><button type="button" class="alt" onclick="exportExcel()">Excel डाउनलोड (Print सारखे)</button>
+<button type="button" class="alt" onclick="backupData()">Backup घ्या</button>
+<button type="button" class="alt" onclick="document.getElementById('restoreBackup').click()">Backup Restore</button>
 <input id="restoreBackup" type="file" accept=".json,application/json" style="display:none" onchange="restoreBackupFile(event)">
-<button class="alt" onclick="exportCSV()">CSV डाउनलोड</button><button class="alt" onclick="saveData()">बदल जतन करा</button>
+<button type="button" class="alt" onclick="exportCSV()">CSV डाउनलोड</button><button type="button" class="alt" onclick="saveData()">बदल जतन करा</button>
 <span id="saveStatus" class="status"></span>
 </div>
 <section id="quickPanel" class="panel hidden">
@@ -923,7 +1000,7 @@ th,td{line-height:1.35}
 <div id="guardMessage" class="status" role="status" aria-live="polite">नवीन रक्षक जोडण्यासाठी वर नाव, नो. क्र. व पदनाम भरा आणि “सुरक्षा रक्षक जोडा” दाबा. विद्यमान रक्षकाची माहिती बदलल्यास “जतन” दाबा. यादी हजेरी व शिफ्ट चार्टमध्ये उपलब्ध होईल.</div>
 <div class="guard-list"><table><thead><tr><th style="width:55px">अ. क्र.</th><th style="width:95px">नो. क्र.</th><th>सुरक्षा रक्षकाचे नाव</th><th style="width:110px">पदनाम</th><th style="width:150px">कृती</th></tr></thead><tbody id="guardList"></tbody></table></div>
 </section>
-<section id="shiftPanel" class="hidden" role="tabpanel" aria-hidden="true" style="margin-top:12px"><iframe id="shiftFrame" title="सुरक्षा रक्षक शिफ्ट ड्युटी चार्ट" style="display:block;width:100%;height:1550px;border:0;border-radius:10px;background:#fff" loading="lazy" srcdoc="&lt;!DOCTYPE html&gt;
+<section id="shiftPanel" class="hidden" role="tabpanel" aria-hidden="true" style="margin-top:12px"><iframe id="shiftFrame" title="सुरक्षा रक्षक शिफ्ट ड्युटी चार्ट" style="display:block;width:100%;height:1550px;border:0;border-radius:10px;background:transparent" loading="lazy" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;mr&quot;&gt;
 &lt;head&gt;
 &lt;meta charset=&quot;UTF-8&quot;&gt;
@@ -1115,6 +1192,36 @@ th,td{padding:7px 5px!important;line-height:1.4!important}
  .sign div{font-size:9pt!important;width:65mm!important;padding-top:12mm!important;color:#000!important}
 }
 
+/* SCREEN-ONLY SHIFT CHART POLISH &amp; DARK MODE */
+@media screen{
+ .panel,.tablebox,.legend{border-radius:14px!important}
+ .chip{border-radius:999px!important;padding:5px 12px!important;font-size:12px!important}
+ button.primary{background:linear-gradient(135deg,#124076,#1769aa)!important}
+ @media(max-width:760px){#roster .identity.guardno,#roster .identity.desig{position:static!important;left:auto!important}#roster .identity.name{min-width:140px!important;max-width:155px!important;white-space:normal!important}}
+ html[data-theme=&quot;dark&quot;] body{background:#0b1220!important;color:#f1f5f9!important}
+ html[data-theme=&quot;dark&quot;] header{background:linear-gradient(125deg,#091930,#12396d)!important}
+ html[data-theme=&quot;dark&quot;] .panel,html[data-theme=&quot;dark&quot;] .tablebox,html[data-theme=&quot;dark&quot;] .legend,html[data-theme=&quot;dark&quot;] .modal{background:#111b2e!important;border-color:#253652!important;color:#f1f5f9!important}
+ html[data-theme=&quot;dark&quot;] .field label,html[data-theme=&quot;dark&quot;] .muted{color:#94a3b8!important}
+ html[data-theme=&quot;dark&quot;] input,html[data-theme=&quot;dark&quot;] select{background:#0c1524!important;color:#f1f5f9!important;border-color:#32486b!important}
+ html[data-theme=&quot;dark&quot;] button.soft{background:#182740!important;color:#93c5fd!important;border-color:#2f476d!important}
+ html[data-theme=&quot;dark&quot;] th,html[data-theme=&quot;dark&quot;] td{border-color:#253652!important;color:#e2e8f0!important}
+ html[data-theme=&quot;dark&quot;] thead th,html[data-theme=&quot;dark&quot;] thead .identity,html[data-theme=&quot;dark&quot;] tfoot th{background:#1a3154!important;color:#f8fafc!important}
+ html[data-theme=&quot;dark&quot;] .dayhead.weekend{background:#1e3a63!important}
+ html[data-theme=&quot;dark&quot;] #roster .identity{background:#111b2e!important;color:#f1f5f9!important}
+ html[data-theme=&quot;dark&quot;] #roster thead .identity{background:#1a3154!important;color:#f8fafc!important}
+ html[data-theme=&quot;dark&quot;] .count{background:#172945!important;color:#f8fafc!important}
+ html[data-theme=&quot;dark&quot;] .cell select{background:transparent!important;color:#f1f5f9!important}
+ html[data-theme=&quot;dark&quot;] .cell select option{background:#111b2e!important;color:#f1f5f9!important}
+ html[data-theme=&quot;dark&quot;] .A,html[data-theme=&quot;dark&quot;] .status-A{background:#143d28!important;color:#86efac!important}
+ html[data-theme=&quot;dark&quot;] .B,html[data-theme=&quot;dark&quot;] .status-B{background:#133256!important;color:#93c5fd!important}
+ html[data-theme=&quot;dark&quot;] .C,html[data-theme=&quot;dark&quot;] .status-C{background:#472214!important;color:#fdba74!important}
+ html[data-theme=&quot;dark&quot;] .G,html[data-theme=&quot;dark&quot;] .status-G{background:#2d2052!important;color:#c4b5fd!important}
+ html[data-theme=&quot;dark&quot;] .OFF,html[data-theme=&quot;dark&quot;] .status-OFF{background:#243044!important;color:#cbd5e1!important}
+ html[data-theme=&quot;dark&quot;] .LV,html[data-theme=&quot;dark&quot;] .status-LV{background:#42300e!important;color:#fde68a!important}
+ html[data-theme=&quot;dark&quot;] .status-A select{color:#86efac!important}html[data-theme=&quot;dark&quot;] .status-B select{color:#93c5fd!important}html[data-theme=&quot;dark&quot;] .status-C select{color:#fdba74!important}html[data-theme=&quot;dark&quot;] .status-G select{color:#c4b5fd!important}html[data-theme=&quot;dark&quot;] .status-OFF select{color:#cbd5e1!important}html[data-theme=&quot;dark&quot;] .status-LV select{color:#fde68a!important}
+ html[data-theme=&quot;dark&quot;] .tablebox::after{background:#182740!important;color:#93c5fd!important}
+}
+
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
@@ -1207,20 +1314,15 @@ function render(){
  $(&quot;tbody&quot;).querySelectorAll(&quot;select&quot;).forEach(s=&gt;s.onchange=()=&gt;{let r=rec(),id=s.dataset.e,d=s.dataset.d;if(!r[id])r[id]={};if(s.value)r[id][d]=s.value;else delete r[id][d];save();s.className=s.value?&quot;status-&quot;+s.value:&quot;&quot;;renderFootOnly()});
 }
 function renderFootOnly(){render()}
-// Delete employee from the active roster and remove that employee&#x27;s saved
-// duty entries from every month, after an explicit confirmation.
 $(&quot;tbody&quot;).addEventListener(&quot;click&quot;,ev=&gt;{});
 $(&quot;month&quot;).onchange=render;$(&quot;year&quot;).onchange=render;$(&quot;search&quot;).oninput=render;
 function preparePrintLayout(){
  const rowCount=$(&quot;tbody&quot;).querySelectorAll(&quot;tr&quot;).length;
- // A3 landscape printable height after heading, duty timings, key, footer and signature.
- // Keep each row tall where possible; compress proportionally as employees are added.
  const rowHeight=Math.max(5.2,Math.min(12,185/Math.max(1,rowCount)));
  document.documentElement.style.setProperty(&quot;--print-row-height&quot;,rowHeight.toFixed(2)+&quot;mm&quot;);
 }
 $(&quot;print&quot;).onclick=()=&gt;{preparePrintLayout();window.print()};
 window.addEventListener(&quot;beforeprint&quot;,preparePrintLayout);
-/* Guard records are centrally managed in the attendance module. */
 $(&quot;assignMode&quot;).onchange=()=&gt;{const mode=$(&quot;assignMode&quot;).value;$(&quot;singleFields&quot;).style.display=mode===&quot;single&quot;?&quot;block&quot;:&quot;none&quot;;$(&quot;rotationFields&quot;).style.display=mode===&quot;rotation&quot;?&quot;block&quot;:&quot;none&quot;;$(&quot;shiftGeneralFields&quot;).style.display=mode===&quot;shiftGeneral&quot;?&quot;block&quot;:&quot;none&quot;};
 $(&quot;bulk&quot;).onclick=()=&gt;{$(&quot;bulkEmployee&quot;).innerHTML=&#x27;&lt;option value=&quot;ALL&quot;&gt;सर्व सुरक्षा रक्षक&lt;/option&gt;&#x27;+staff().map(e=&gt;`&lt;option value=&quot;${esc(e.id)}&quot;&gt;${esc(e.name)}&lt;/option&gt;`).join(&quot;&quot;);$(&quot;fromDay&quot;).max=days();$(&quot;toDay&quot;).max=days();$(&quot;toDay&quot;).value=days();$(&quot;assignMode&quot;).value=&quot;single&quot;;$(&quot;assignMode&quot;).onchange();$(&quot;bulkModal&quot;).classList.add(&quot;show&quot;)};
 $(&quot;cancelBulk&quot;).onclick=()=&gt;$(&quot;bulkModal&quot;).classList.remove(&quot;show&quot;);
@@ -1244,7 +1346,6 @@ $(&quot;bulkForm&quot;).onsubmit=e=&gt;{e.preventDefault();let a=Number($(&quot;
      const weekday=new Date(Number($(&quot;year&quot;).value),Number($(&quot;month&quot;).value),d).getDay();
      if(weekday===offDay){
       r[id][d]=&quot;OFF&quot;;
-      // An initial weekly off does not consume the selected starting shift.
       if(workedSinceLastOff&amp;&amp;first!==&quot;G&quot;)shiftIndex=(shiftIndex+1)%seq.length;
       workedSinceLastOff=false;
      }else{
@@ -1253,10 +1354,6 @@ $(&quot;bulkForm&quot;).onsubmit=e=&gt;{e.preventDefault();let a=Number($(&quot;
      }
     }
    }else{
-    // 3+3 pattern: first 3 working days use the chosen starting duty;
-    // the next 3 use the other duty type. Weekly off pauses the 6-day cycle.
-    // The shift sequence advances only when a weekly off follows a completed
-    // working block. A weekly off on the first calendar date does not advance it.
     const seq=$(&quot;halfRotationSequence&quot;).value.split(&quot;&quot;);
     const firstDuty=$(&quot;halfFirstDuty&quot;).value;
     let shiftIndex=seq.indexOf(firstDuty===&quot;G&quot;?$(&quot;halfFirstShift&quot;).value:firstDuty);
@@ -1275,8 +1372,6 @@ $(&quot;bulkForm&quot;).onsubmit=e=&gt;{e.preventDefault();let a=Number($(&quot;
      }else{
       const currentShift=seq[shiftIndex];
       if(initialCycle &amp;&amp; firstDuty===&quot;G&quot;){
-       // Only the first cycle may begin with General; subsequent cycles
-       // begin with the newly selected shift after weekly off.
        r[id][d]=phase&lt;3?&quot;G&quot;:currentShift;
       }else{
        r[id][d]=phase&lt;3?currentShift:&quot;G&quot;;
@@ -1713,7 +1808,33 @@ if(guardListBody){
 renderGuardList();
 updatePrintCustomFields();
 render();
-</script><script>
+</script>
+<script>
+(function(){
+ const THEME_KEY="warud_ui_theme";
+ function applyUiTheme(theme){
+   const t=theme==="dark"?"dark":"light";
+   document.documentElement.setAttribute("data-theme",t);
+   const icon=document.getElementById("themeToggleIcon"),text=document.getElementById("themeToggleText"),btn=document.getElementById("themeToggleBtn");
+   if(icon)icon.textContent=t==="dark"?"☀️":"🌙";
+   if(text)text.textContent=t==="dark"?"प्रकाश मोड":"गडद मोड";
+   if(btn)btn.setAttribute("aria-pressed",String(t==="dark"));
+   const sf=document.getElementById("shiftFrame");
+   try{if(sf&&sf.contentDocument&&sf.contentDocument.documentElement)sf.contentDocument.documentElement.setAttribute("data-theme",t);}catch(e){}
+ }
+ window.toggleUiTheme=function(){
+   const next=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
+   try{localStorage.setItem(THEME_KEY,next);}catch(e){}
+   applyUiTheme(next);
+ };
+ let saved="light";
+ try{saved=localStorage.getItem(THEME_KEY)||"light";}catch(e){}
+ applyUiTheme(saved);
+ const sf=document.getElementById("shiftFrame");
+ if(sf)sf.addEventListener("load",()=>applyUiTheme(document.documentElement.getAttribute("data-theme")||"light"));
+})();
+</script>
+<script>
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
  window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.warn));
 }
